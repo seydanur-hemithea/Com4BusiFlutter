@@ -4,7 +4,7 @@ import '../models/question_model.dart';
 import '../models/ai_analysis_result.dart';
 
 class ApiService {
-  static const String baseUrl = "https://competitionforbusiness.onrender.com/api/Quiz";
+  static const String baseUrl = "https://hemitheasoftware.duckdns.org/api/Quiz";
 
 static Future<String?> registerParticipant({
   required String firstName,
@@ -46,7 +46,7 @@ static Future<String?> registerParticipant({
 }) async {
   try {
     final response = await http.post(
-      Uri.parse('https://competitionforbusiness.onrender.com/api/Quiz/submit-answer'),
+      Uri.parse('https://hemitheasoftware.duckdns.org/api/Quiz/submit-answer'),
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
@@ -71,7 +71,7 @@ static Future<String?> registerParticipant({
     print("[FLUTTER LOG] Yapay zeka analizi isteniyor... ParticipantID: $participantId");
 
     final response = await http.get(
-      Uri.parse('https://competitionforbusiness.onrender.com/api/Quiz/analyze-result/$participantId'),
+      Uri.parse('https://hemitheasoftware.duckdns.org/api/Quiz/analyze-result/$participantId'),
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
@@ -98,7 +98,7 @@ static Future<String?> registerParticipant({
     print("[FLUTTER LOG] /api/Quiz/questions isteği atılıyor...");
 
     final response = await http.get(
-      Uri.parse('https://competitionforbusiness.onrender.com/api/Quiz/questions'),
+      Uri.parse('https://hemitheasoftware.duckdns.org/api/Quiz/questions'),
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
