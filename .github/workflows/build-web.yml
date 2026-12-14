@@ -1,11 +1,11 @@
-name: Build Flutter Web
+name: Build and Deploy Flutter Web
 
 on:
   push:
   workflow_dispatch:
 
 jobs:
-  build-web:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,7 +14,12 @@ jobs:
           channel: 'stable'
       - run: flutter pub get
       - run: flutter build web --release
-      - uses: actions/upload-artifact@v4
+      - name: Deploy to Oracle Cloud
+        uses: appleboy/scp-action@v0.1.7
         with:
-          name: flutter-web-build
-          path: build/web/
+          host: "92.6.209.99"
+          username: "ubuntu"
+          key: ${{ secrets.ORACLE_SSH_KEY }}
+          source: "build/web/*"
+          target: "/var/www/quiz-web"
+          strip_components: 2
