@@ -19,6 +19,7 @@ class QuizScreen extends StatefulWidget {
 }
 
 class _QuizScreenState extends State<QuizScreen> {
+  final List<Future<bool>> _pendingSubmissions = [];
   int _currentIndex = 0;
   Timer? _timer;
   int _secondsRemaining = 30; // Her soru için 30 saniye
@@ -61,12 +62,12 @@ class _QuizScreenState extends State<QuizScreen> {
 
     // Backend'e cevabı gönder (Hata alsa dahi akışı tıkamasın)
     try {
-      await ApiService.submitAnswer(
+      _pendingSubmissions.add(ApiService.submitAnswer(
         participantId: widget.participantId,
         questionId: currentQuestion.id,
         selectedOption: selectedOption,
         responseTimeMs: responseTimeMs,
-      );
+      ));
     } catch (e) {
       print("Yanıt gönderme uyarısı: $e");
     }
@@ -82,6 +83,8 @@ class _QuizScreenState extends State<QuizScreen> {
       _startTimer();
     } else {
       // Test bitti -> AI Analiz Ekranına Yönlendir
+      await Future.wait(_pendingSubmissions).catchError((_) => <bool>[]);
+      if (!mounted) return;
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
