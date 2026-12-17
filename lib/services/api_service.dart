@@ -57,7 +57,7 @@ static Future<String?> registerParticipant({
         'selectedOption': selectedOption,
         'responseTimeMs': responseTimeMs,
       }),
-    ).timeout(const Duration(seconds: 30));
+    ).timeout(const Duration(seconds: 50));
 
     return response.statusCode == 200;
   } catch (e) {
@@ -76,7 +76,7 @@ static Future<String?> registerParticipant({
         'Content-Type': 'application/json',
         'Accept': 'application/json',
       },
-    ).timeout(const Duration(seconds: 30));
+    ).timeout(const Duration(seconds: 50));
 
     print("[FLUTTER LOG] Analiz Status Code: ${response.statusCode}");
     print("[FLUTTER LOG] Analiz Yanıtı: ${response.body}");
