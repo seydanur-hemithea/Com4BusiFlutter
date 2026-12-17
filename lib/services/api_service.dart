@@ -102,9 +102,8 @@ static Future<String?> registerParticipant({
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
-        'Access-Control-Allow-Origin': '*',
       },
-    ).timeout(const Duration(seconds: 40)); // Cold start ve ağ gecikmesi için 40s yaptık
+    ).timeout(const Duration(seconds: 50)); // Cold start ve ağ gecikmesi için 40s yaptık
 
     print("[FLUTTER LOG] Status Code: ${response.statusCode}");
     print("[FLUTTER LOG] Body: ${response.body}");
