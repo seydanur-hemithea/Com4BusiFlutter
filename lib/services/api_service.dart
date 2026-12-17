@@ -93,7 +93,7 @@ static Future<String?> registerParticipant({
     return null;
   }
 }
-  static Future<List<QuestionModel>> getQuestions() async {
+  static Future<List<QuestionModel>> getQuestions({int retry = 1}) async {
   try {
     print("[FLUTTER LOG] /api/Quiz/questions isteği atılıyor...");
 
@@ -114,6 +114,11 @@ static Future<String?> registerParticipant({
     }
   } catch (e) {
     print("Soru çekme hatası: $e");
+  }
+  if (retry > 0) {
+    print("[FLUTTER LOG] İlk deneme boş/hatalı döndü, 1sn sonra otomatik tekrar deneniyor...");
+    await Future.delayed(const Duration(seconds: 1));
+    return getQuestions(retry: retry - 1);
   }
   return [];
 }
